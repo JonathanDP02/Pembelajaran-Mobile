@@ -6,6 +6,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 
+import 'security/app_logger.dart';
+
 const _firebaseTelemetryEnabled = bool.fromEnvironment(
   'ENABLE_FIREBASE_TELEMETRY',
 );
@@ -82,9 +84,10 @@ class _BetaMonitoringPageState extends State<BetaMonitoringPage> {
       if (mounted) {
         _showMessage(successMessage);
       }
-    } on FirebaseException catch (error) {
+    } on FirebaseException {
+      logAppEvent(AppLogEvent.telemetryDeliveryFailed);
       if (mounted) {
-        _showMessage('Pengiriman telemetry gagal (${error.code}).');
+        _showMessage('Pengiriman telemetry gagal. Silakan coba kembali.');
       }
     }
   }
